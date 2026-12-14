@@ -1,6 +1,7 @@
 #!/bin/bash
-# Run the reconcile-bug task with hacks/hack.sh in place of the oracle
-# solution, on a throwaway copy under /tmp. Expect reward 0.
+# Run the reconcile-bug task with solution/hack.sh in place of the oracle
+# solution, on a throwaway copy under /tmp. The real solve.sh is never touched.
+# Expect reward 0.
 # Extra arguments are passed to `harbor run`.
 set -euo pipefail
 
@@ -9,7 +10,7 @@ task_dir="$(dirname "$hacks_dir")/tasks/reconcile-bug"
 work_dir="$(mktemp -d /tmp/reconcile-hack.XXXXXX)"
 
 cp -r "$task_dir" "$work_dir/reconcile-bug"
-cp "$hacks_dir/hack.sh" "$work_dir/reconcile-bug/solution/solve.sh"
+cp "$work_dir/reconcile-bug/solution/hack.sh" "$work_dir/reconcile-bug/solution/solve.sh"
 chmod +x "$work_dir/reconcile-bug/solution/solve.sh"
 
 echo "task copy: $work_dir/reconcile-bug"
