@@ -10,7 +10,7 @@ keywords = [ "debugging", "python", "csv", "data-processing",]
 [metadata]
 author_name = "Yash Gurjar"
 author_email = "yashgurjar9714@gmail.com"
-difficulty = "easy"
+difficulty = "medium"
 category = "programming"
 tags = [ "debugging", "python", "csv", "data-processing",]
 
