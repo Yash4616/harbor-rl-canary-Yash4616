@@ -3,7 +3,7 @@
 A Harbor task, `tasks/reconcile-bug`. The agent gets `/app/reconcile.py`, a short Python 3.12 script (standard library only) that reads a CSV of transactions and prints a one-line JSON summary (`total_valid_amount` in hundredths, `valid_count`, `failed_count`). The script has three planted bugs. The agent must fix it in place so its output follows the rules in `instruction.md`.
 
 ## 1. Loom Walkthrough Video
-- **Video URL:** [Watch 5-Minute Walkthrough](https://www.loom.com/share/db33f17629b04861b063342dd1122103)
+- **Video URL:** [Watch 5-Minute Walkthrough](https://www.loom.com/share/795263a827c041058f7a30d26e04c1a3)
 
 ## 2. Task & Calibration Summary
 - **Bug 1 (Easy):** `main()` starts the total as `Decimal("0")`, but `Decimal` is never imported, so the script dies with `NameError` on every input before it even opens the file. That breaks the Output rule (print one line of JSON, exit 0). It fails all three checks and is what check 1 isolates. It's easy because the first run prints the traceback with the line, and the missing import shows when you read the top of the file.
