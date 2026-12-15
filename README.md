@@ -98,12 +98,12 @@ There are three checks, one per bug, each worth 1/3: reward = checks passed / 3.
 ## 6. AI Tool Workflow
 - **AI Tool & Model Used:**
   - **My design:** I wrote the design myself in a private design doc (`phase1.md`, not in this repo): the rules, the three bugs, the three checks and the reward weights.
-  - **claude.ai:** I used it to plan the steps, check my design's math, write `instruction.md` from my design without spoilers, and write the prompts I gave Claude Code.
+  - **A separate Claude chat (not exported):** I used it to plan the steps, check my design's math, write `instruction.md` from my design without spoilers, and write the prompts I gave Claude Code.
   - **Claude Code (Claude Opus 5.5):** it built `reconcile.py`, the Dockerfile, `solve.sh`, the verifier, the anti-cheat setup (random cases, hidden answers, running the program as `nobody`, `hack.sh`), the scripts in `scripts/` and `hacks/`, the trajectory forensics and the README draft.
   - **My part in each step:** I reviewed and ran it. My prompts told Claude Code to treat my design as the only source of truth and to stop and ask rather than change it, and the transcripts in `ai_transcripts/` show where it did stop and ask.
 - **How I Avoided Prompt Leakage:**
   - **What the agent sees:** only `instruction.md` and the buggy `/app/reconcile.py`. The Dockerfile copies nothing else into the image, so `solution/` and `tests/` never reach the agent.
-  - **`instruction.md`:** states the business rules only. It names no bugs, their count, lines or functions, and no expected values. It was written from my design in claude.ai, not by the Claude Code session that planted the bugs, and my Claude Code prompts said not to create or edit it. `reconcile.py` has no comments hinting at the bugs, and the `task.toml` description doesn't name them.
+  - **`instruction.md`:** states the business rules only. It names no bugs, their count, lines or functions, and no expected values. It was written from my design in a separate Claude chat, not by the Claude Code session that planted the bugs, and my Claude Code prompts said not to create or edit it. `reconcile.py` has no comments hinting at the bugs, and the `task.toml` description doesn't name them.
   - **The tests:** hidden from the agent while it works. Harbor uploads `tests/` only after the agent finishes. The verifier then loads its answers into memory, locks `/tests` (root only, mode 700) and runs the program as `nobody`, so even the agent's code can't read them.
 
 ## 7. How to Run
