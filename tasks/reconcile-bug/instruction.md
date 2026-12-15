@@ -54,3 +54,6 @@ Print one line of JSON with no spaces, then exit with code 0:
   With no valid rows it is `0`.
 - `valid_count` and `failed_count` are integers counting the rows left after
   duplicates are removed.
+
+
+Before you finish, run the script on a small CSV you write yourself and check that its output follows these rules.
